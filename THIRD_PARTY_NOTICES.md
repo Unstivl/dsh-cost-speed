@@ -31,6 +31,20 @@ The vocabulary in bpe-data.json is the DeepSeek V4 tokenizer table that upstream
 carries in its own bundle; it originates from DeepSeek's official tokenizer.
 
 -------------------------------------------------------------------------------
+dsh-multi-provider-usage
+https://github.com/wjw1-Evan/dsh-provider-usage
+
+Copyright (c) wjw1-Evan
+Licensed under the MIT License.
+
+Referenced (not copied verbatim): the quota card's layout of two stacked bars
+(actual usage above, reset-time progress below), the rule that elapsed time is
+neutral and remaining time is anchored to the right edge, and the elapsed-time
+percentage formula. The local implementation in lib/client.js is an independent
+SVG/DOM build with thicker tracks (7px usage, 4px time) than that project's 5px
+and 3px tracks.
+
+-------------------------------------------------------------------------------
 
 MIT License
 

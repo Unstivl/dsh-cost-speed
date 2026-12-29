@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0 - 2026-12-30
+
+- Compatibility with DSH 0.4.x: change the injected timer key from `timer` to `std:timer` and declare `engines.dsh: ^0.4.1-alpha.1` (the old `<0.3.0` range also fails semver pre-release matching for 0.4.1-alpha.1).
+- Add a multi-provider subscription quota module (`lib/quota.js`) for Codex, OpenDesign, OpenCode Go and Command Code, with host routes `/quota`, `/quota/key` and OpenDesign device-authorization endpoints.
+- Default the dock card to the quota tab (was day).
+- Credit dsh-multi-provider-usage in the READMEs and THIRD_PARTY_NOTICES for the dual-bar pattern and elapsed-time formula; the mcode-quota reference is not credited as it is the maintainer's own plugin.
+- Fold the week view away and add quota as a fourth equal tab beside hour, day and month; the quota tab shows a compact two-column grid with dual progress bars (actual usage bar over a reset-time bar, thicker than dsh-multi-provider-usage's 5px/3px tracks), reset times, refresh and inline credential setup.
+- Fix the floating panel disappearing: floating mode is now portalled to `document.body`, clamped to the viewport on drag/resize/load, and the card opens on the side with room and caps its height.
+
 ## 0.2.1 - 2026-11-08
 
 - Make the Chinese README the default page (README.md) and move the English one to README.en.md; both link to each other.

@@ -1,11 +1,13 @@
 // Dependency-free smoke checks. Run with: node smoke/check.mjs
 import assert from 'node:assert/strict'
+import { existsSync } from 'node:fs'
 import { DEFAULT_CONFIG, apply, inject, isTrustedRequest, sanitizeRules } from '../lib/index.js'
 
 const request = (headers, remote = '127.0.0.1') => ({ headers, socket: { remoteAddress: remote } })
 
 assert.equal(typeof apply, 'function')
-assert.ok(Array.isArray(inject) && inject.includes('timer'))
+assert.ok(Array.isArray(inject) && inject.includes('std:timer'))
+assert.ok(existsSync(new URL('../lib/quota.js', import.meta.url)), 'quota module ships with the bundle')
 
 // Same-origin reads and writes reach the handler.
 assert.equal(isTrustedRequest(request({ host: '127.0.0.1:63705' }), true), true)
